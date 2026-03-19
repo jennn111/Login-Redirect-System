@@ -15,14 +15,17 @@ export default function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false); 
 
   const handleLogin = () => {
     if (!email || !password) return;
 
+    setIsLoggedIn(true); 
+
     router.replace({
       pathname: "/dashboard",
       params: {
-        email,
+        email: email,
         isLoggedIn: "true",
       },
     });
@@ -31,7 +34,7 @@ export default function Login() {
   return (
     <View style={{ flex: 1 }}>
 
-      {/* BACKGROUND */}
+      
       <ImageBackground
         source={require("./bg.jpg")}
         resizeMode="cover"
@@ -42,14 +45,13 @@ export default function Login() {
 
         <View style={styles.box}>
 
-          {/* LEFT SIDE */}
+          
           <View style={styles.left}>
 
             <Text style={styles.title}>
               Log in
             </Text>
 
-            {/* ✅ EMAIL */}
             <TextInput
               placeholder="Email"
               placeholderTextColor="#ccc"
@@ -90,12 +92,12 @@ export default function Login() {
           </View>
 
 
-          {/* RIGHT SIDE IMAGE */}
+          
           <ImageBackground
             source={require("./welcome.jpg")}
             resizeMode="cover"
             style={styles.right}
-            imageStyle={{ width: "100%", height: "100%" }} // ✅ FIX
+            imageStyle={{ width: "100%", height: "100%" }}
           >
             <View style={styles.overlay}>
 
@@ -142,14 +144,12 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.4)",
   },
 
-  // ✅ FIXED IMAGE SIDE
   right: {
     flex: 1,
     width: "100%",
     height: "100%",
   },
 
-  // ✅ mas light overlay para kita pic
   overlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.1)",

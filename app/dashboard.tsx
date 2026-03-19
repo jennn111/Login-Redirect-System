@@ -32,7 +32,6 @@ export default function Dashboard() {
 
         <View style={styles.box}>
 
-          {/* TOP */}
           <View style={styles.topRow}>
 
             <Text style={styles.title}>

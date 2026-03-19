@@ -37,7 +37,7 @@ export default function Profile() {
 
         <View style={styles.box}>
 
-          {/* TOP */}
+          
           <View style={styles.topRow}>
 
             <Text style={styles.title}>
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  // ✅ glass style
+  
   box: {
     width: 320,
     padding: 25,
